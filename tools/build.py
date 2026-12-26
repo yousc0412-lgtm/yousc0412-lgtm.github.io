@@ -277,10 +277,12 @@ def card_html(a: dict, root: str, *, big: bool = False, heading: str = "h3") -> 
     <img src="assets/img/og/{a["slug"]}.jpg" alt="" width="1200" height="630" fetchpriority="high">
   </a>
   <div class="featured-body">
-    <span class="tag tag--{tag}">{esc(a["categoryLabel"])}</span>
+    <div class="meta" style="justify-content:space-between;align-items:center">
+      <span class="tag tag--{tag}">{esc(a["categoryLabel"])}</span>
+      <span>{fmt_date(a["published"])} · {a["read"]} min read</span>
+    </div>
     <h3 class="card-title"><a href="{a["path"]}">{esc(a["title"])}</a></h3>
     <p class="card-dek">{esc(a["excerpt"])}</p>
-    <div class="meta"><span>December 26, 2026</span><span class="sep">·</span><span>{a["read"]} min read</span></div>
     <a class="read-link" href="{a["path"]}">Read the guide</a>
   </div>
 </article>"""

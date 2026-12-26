@@ -1352,9 +1352,7 @@ ul, ol { margin: 0; padding: 0; }
   .nav-links li:last-child a { border-bottom: 0; }
   .nav-links a::after { display: none; }
 
-  .featured { grid-template-columns: 1fr; }
-  .featured-media { aspect-ratio: 16 / 9; position: relative; min-height: 0; }
-  .featured-body { padding: 28px 26px 30px; }
+  .featured-body { padding: 26px 24px 30px; }
 }
 
 @media (max-width: 640px) {

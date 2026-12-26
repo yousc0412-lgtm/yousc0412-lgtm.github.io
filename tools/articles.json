@@ -1,5 +1,36 @@
 [
   {
+    "slug": "anker-735-vs-ugreen-nexode-65w-vs-anker-nano-3-gan-charger",
+    "order": 11,
+    "category": "tech-everyday",
+    "categoryLabel": "Tech & Everyday",
+    "title": "Anker 735 vs. UGREEN Nexode 65W vs. Anker Nano 3: Which GaN Charger Is Worth Buying in 2026?",
+    "dek": "Reddit's r/BuyItForLife keeps recommending Anker chargers, while r/UsbCHardware spent 2026 passing around photos of UGREEN 100W bricks that got too hot to touch. Here is what that actually means for the two 65W three-port chargers people buy for a laptop and a phone — and the $17 30W block for your bag.",
+    "excerpt": "Same “65W” sticker, very different fine print: how the Anker 735, UGREEN Nexode 65W and Anker Nano 3 30W split power across ports, what they cost on Amazon in December 2026, and who should skip each.",
+    "description": "Anker 735 (Nano II 65W) vs UGREEN Nexode 65W vs Anker Nano 3 30W compared: port power splits, heat reports, warranty, December 2026 Amazon prices and who should skip each.",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "read": 18,
+    "lead": false,
+    "tags": [
+      "Anker",
+      "UGREEN",
+      "GaN charger",
+      "USB-C charger",
+      "Buy It For Life",
+      "Reddit"
+    ],
+    "cover": {
+      "bg": "#0F2E2E",
+      "fg": "#ECF5EF",
+      "accent": "#F2C14E",
+      "number": "11",
+      "label": "TECH & EVERYDAY",
+      "headline": "Anker 735 vs. UGREEN Nexode vs. Nano 3",
+      "kicker": "Tech & Everyday · Charger comparison"
+    }
+  },
+  {
     "slug": "dr-althea-pdrn-reju-5000-cream-vs-barrier-creams",
     "order": 1,
     "category": "k-beauty",

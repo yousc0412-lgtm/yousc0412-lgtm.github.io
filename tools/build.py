@@ -380,7 +380,7 @@ def build_home(articles: list[dict]) -> None:
       <p class="issue-label">The Seoul Issue</p>
       <p class="issue-no">Vol. 01 — December 2026</p>
       <ul class="issue-list">
-        <li><span>Original guides</span><span>10</span></li>
+        <li><span>Original guides</span><span>{len(articles)}</span></li>
         <li><span>Categories</span><span>3</span></li>
         <li><span>Sponsored posts</span><span>0</span></li>
         <li><span>Affiliate links</span><span>Disclosed</span></li>
@@ -391,7 +391,7 @@ def build_home(articles: list[dict]) -> None:
   <section class="wrap" aria-labelledby="guides-title">
     <div class="list-head">
       <h2 id="guides-title">The guides</h2>
-      <span class="list-count">10 stories · updated December 26, 2026</span>
+      <span class="list-count">{len(articles)} stories · updated December 26, 2026</span>
     </div>
     <div class="filter-bar" data-filter-bar role="group" aria-label="Filter guides by category">
       {filter_buttons}
@@ -697,7 +697,7 @@ def build_static_page(name: str, meta: dict) -> None:
     (SITE / f"{name}.html").write_text(page, encoding="utf-8")
 
 
-def build_404() -> None:
+def build_404(count: int) -> None:
     page = f"""{head(
         title="Page not found — SeoulFinds",
         description="That page does not exist on SeoulFinds. Browse our guides instead.",
@@ -710,7 +710,7 @@ def build_404() -> None:
   <div class="wrap not-found">
     <p class="code">404</p>
     <h1>This page went out for groceries.</h1>
-    <p>The link may be old, or the guide may have moved. Head back to the issue and pick a category — there are ten guides waiting.</p>
+    <p>The link may be old, or the guide may have moved. Head back to the issue and pick a category — there are {count} guides waiting.</p>
     <a class="btn" href="/index.html">Browse all guides</a>
   </div>
 </main>
@@ -801,7 +801,7 @@ def main() -> None:
         build_article(a, articles)
     for name, meta in STATIC_PAGES.items():
         build_static_page(name, meta)
-    build_404()
+    build_404(len(articles))
     build_sitemap(articles)
     build_feed(articles)
     build_robots()

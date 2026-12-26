@@ -504,7 +504,7 @@ ul, ol { margin: 0; padding: 0; }
 }
 .card-media {
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1200 / 630;
   border-radius: 14px;
   overflow: hidden;
   background: var(--paper-2);

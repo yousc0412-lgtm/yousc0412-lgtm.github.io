@@ -210,7 +210,12 @@ def render_pin(article: dict) -> Image.Image:
 
     # footer text right of badge
     fx = 420
-    d.text((fx, 1268), theme["kicker"], font=fraunces(40, wght=500, opsz=72), fill=hex_rgb(fg) + (255,))
+    kicker_size = 40
+    kicker_font = fraunces(kicker_size, wght=500, opsz=72)
+    while kicker_font.getlength(theme["kicker"]) > W - m - fx and kicker_size > 22:
+        kicker_size -= 2
+        kicker_font = fraunces(kicker_size, wght=500, opsz=72)
+    d.text((fx, 1268), theme["kicker"], font=kicker_font, fill=hex_rgb(fg) + (255,))
     d.text((fx, 1330), "Full guide at seoulfinds.github.io", font=inter(24, 500, 32), fill=hex_rgb(fg) + (185,))
 
     d.line((m, 1464, W - m, 1464), fill=hex_rgb(fg) + (60,), width=2)

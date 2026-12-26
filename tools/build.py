@@ -305,6 +305,7 @@ def card_html(a: dict, root: str, *, big: bool = False, heading: str = "h3") -> 
 def build_home(articles: list[dict]) -> None:
     lead = next(a for a in articles if a["lead"])
     rest = [a for a in articles if a is not lead]
+    latest = max(a["updated"] for a in articles)
     counts = {c: sum(1 for a in articles if a["category"] == c) for c in CATEGORY_SLUGS}
 
     filter_buttons = "\n".join(
@@ -392,7 +393,7 @@ def build_home(articles: list[dict]) -> None:
   <section class="wrap" aria-labelledby="guides-title">
     <div class="list-head">
       <h2 id="guides-title">The guides</h2>
-      <span class="list-count">{len(articles)} stories · updated December 26, 2026</span>
+      <span class="list-count">{len(articles)} stories · updated {fmt_date(latest)}</span>
     </div>
     <div class="filter-bar" data-filter-bar role="group" aria-label="Filter guides by category">
       {filter_buttons}
@@ -726,8 +727,9 @@ def build_404(count: int) -> None:
 # sitemap, feed, robots
 # --------------------------------------------------------------------------
 def build_sitemap(articles: list[dict]) -> None:
+    latest = max(a["updated"] for a in articles)
     urls = [
-        (f"{SITE_URL}/", "2026-12-26", None),
+        (f"{SITE_URL}/", latest, None),
         (f"{SITE_URL}/about.html", "2026-12-26", None),
         (f"{SITE_URL}/contact.html", "2026-12-26", None),
         (f"{SITE_URL}/privacy.html", "2026-12-26", None),
@@ -755,6 +757,7 @@ def build_sitemap(articles: list[dict]) -> None:
 
 
 def build_feed(articles: list[dict]) -> None:
+    latest = max(a["updated"] for a in articles)
     ordered = sorted(articles, key=lambda a: a["order"])
     items = []
     for a in ordered:
@@ -780,7 +783,7 @@ def build_feed(articles: list[dict]) -> None:
     <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Independent, English-language shopping guides researched from community threads, labels and owner reviews.</description>
     <language>en-us</language>
-    <lastBuildDate>{rfc822("2026-12-26")}</lastBuildDate>
+    <lastBuildDate>{rfc822(latest)}</lastBuildDate>
 {chr(10).join(items)}
   </channel>
 </rss>

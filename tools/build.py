@@ -156,6 +156,7 @@ def head(
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#FBF9F4">
 <meta name="author" content="SeoulFinds Editors">
+<meta name="p:domain_verify" content="33e6a206c7af8d5902ea3a41d939f86f"/>
 
 <!-- Open Graph (Facebook, Pinterest, LinkedIn) -->
 <meta property="og:site_name" content="{SITE_NAME}">

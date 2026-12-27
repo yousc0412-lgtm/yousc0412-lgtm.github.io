@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""SeoulFinds — photo-led cover generator (from guide 17 onward).
+
+Builds a magazine-style cover from a real-feeling editorial photograph:
+  site/assets/img/og/<slug>.jpg    1200x630  (Open Graph / hero / home card)
+  site/assets/img/pins/<slug>.jpg  1000x1500 (Pinterest pin)
+
+The text-only flat-colour cards from covers.py are NOT used for new guides.
+Only the article passed on the command line is written; earlier covers stay
+untouched.
+
+Usage:
+  python3 tools/photo_covers.py <slug> <og_source> <pin_source>
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+TOOLS = Path(__file__).resolve().parent
+ROOT = TOOLS.parent
+SITE = ROOT / "site" if (ROOT / "site").exists() else ROOT
+FONTS = TOOLS / "fonts" if (TOOLS / "fonts").exists() else ROOT / "fonts"
+
+FR = str(FONTS / "Fraunces.ttf")
+IN = str(FONTS / "Inter.ttf")
+
+INK = (38, 31, 26)        # warm espresso
+ACCENT = (150, 72, 44)    # terracotta
+CREAM = (250, 245, 236)   # paper wash
+
+
+def fraunces(size: int, wght: int = 560, opsz: int = 144, soft: int = 0, wonk: int = 0) -> ImageFont.FreeTypeFont:
+    font = ImageFont.truetype(FR, size)
+    font.set_variation_by_axes([opsz, wght, soft, wonk])
+    return font
+
+
+def inter(size: int, wght: int = 500, opsz: int = 32) -> ImageFont.FreeTypeFont:
+    font = ImageFont.truetype(IN, size)
+    font.set_variation_by_axes([opsz, wght])
+    return font
+
+
+def tracked_width(text: str, font: ImageFont.FreeTypeFont, tracking: float) -> float:
+    return sum(font.getlength(ch) for ch in text) + tracking * max(0, len(text) - 1)
+
+
+def draw_tracked(draw: ImageDraw.ImageDraw, x: float, baseline: float, text: str,
+                 font: ImageFont.FreeTypeFont, fill, tracking: float = 0.0,
+                 align: str = "left") -> float:
+    total = tracked_width(text, font, tracking)
+    if align == "right":
+        x -= total
+    elif align == "center":
+        x -= total / 2
+    for ch in text:
+        draw.text((x, baseline), ch, font=font, fill=fill, anchor="ls")
+        x += font.getlength(ch) + tracking
+    return total
+
+
+def wrap_text(text: str, font: ImageFont.FreeTypeFont, max_width: float) -> list[str]:
+    words = text.split()
+    lines: list[str] = []
+    current = ""
+    for word in words:
+        trial = f"{current} {word}".strip()
+        if font.getlength(trial) <= max_width or not current:
+            current = trial
+        else:
+            lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    return lines
+
+
+def fit_headline(text: str, max_width: float, max_lines: int,
+                 sizes: list[int], **font_kwargs) -> tuple[ImageFont.FreeTypeFont, list[str], int]:
+    """Largest size whose lines (a newline in `text` is a forced break) fit."""
+    paragraphs = text.split("\n")
+    for size in sizes:
+        font = fraunces(size, **font_kwargs)
+        lines: list[str] = []
+        for p in paragraphs:
+            lines += wrap_text(p, font, max_width)
+        if len(lines) <= max_lines:
+            return font, lines, size
+    font = fraunces(sizes[-1], **font_kwargs)
+    lines = []
+    for p in paragraphs:
+        lines += wrap_text(p, font, max_width)
+    return font, lines, sizes[-1]
+
+
+def grain(img: Image.Image, amount: int = 9, seed: int = 3) -> Image.Image:
+    """A whisper of print grain so the type and photo sit on the same paper."""
+    noise = Image.effect_noise(img.size, 26).convert("L").filter(ImageFilter.GaussianBlur(0.35))
+    layer = Image.merge("RGBA", (noise, noise, noise, Image.new("L", img.size, amount)))
+    return Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
+
+
+def cover_crop(img: Image.Image, width: int, height: int, *, focus_y: float = 0.5, focus_x: float = 0.5) -> Image.Image:
+    """Scale to fill (width, height) and crop around the focus point."""
+    src_w, src_h = img.size
+    scale = max(width / src_w, height / src_h)
+    new_w, new_h = round(src_w * scale), round(src_h * scale)
+    resized = img.resize((new_w, new_h), Image.LANCZOS)
+    left = round((new_w - width) * focus_x)
+    top = round((new_h - height) * focus_y)
+    left = max(0, min(new_w - width, left))
+    top = max(0, min(new_h - height, top))
+    return resized.crop((left, top, left + width, top + height))
+
+
+def v_gradient_mask(width: int, height: int, stops: list[tuple[float, float]]) -> Image.Image:
+    """Alpha mask (L) with linear vertical stops: (y_fraction, alpha 0..1)."""
+    mask = Image.new("L", (1, height))
+    px = mask.load()
+    stops = sorted(stops)
+    for y in range(height):
+        f = y / max(1, height - 1)
+        if f <= stops[0][0]:
+            a = stops[0][1]
+        elif f >= stops[-1][0]:
+            a = stops[-1][1]
+        else:
+            a = stops[-1][1]
+            for (f0, a0), (f1, a1) in zip(stops, stops[1:]):
+                if f0 <= f <= f1:
+                    t = (f - f0) / (f1 - f0) if f1 > f0 else 0
+                    a = a0 + (a1 - a0) * t
+                    break
+        px[0, y] = round(a * 255)
+    return mask.resize((width, height), Image.BILINEAR)
+
+
+def h_gradient_mask(width: int, height: int, stops: list[tuple[float, float]]) -> Image.Image:
+    """Alpha mask (L) with linear horizontal stops: (x_fraction, alpha 0..1)."""
+    mask = Image.new("L", (width, 1))
+    px = mask.load()
+    stops = sorted(stops)
+    for x in range(width):
+        f = x / max(1, width - 1)
+        if f <= stops[0][0]:
+            a = stops[0][1]
+        elif f >= stops[-1][0]:
+            a = stops[-1][1]
+        else:
+            a = stops[-1][1]
+            for (f0, a0), (f1, a1) in zip(stops, stops[1:]):
+                if f0 <= f <= f1:
+                    t = (f - f0) / (f1 - f0) if f1 > f0 else 0
+                    a = a0 + (a1 - a0) * t
+                    break
+        px[x, 0] = round(a * 255)
+    return mask.resize((width, height), Image.BILINEAR)
+
+
+def wash(img: Image.Image, mask: Image.Image, colour: tuple[int, int, int]) -> Image.Image:
+    layer = Image.new("RGBA", img.size, colour + (255,))
+    layer.putalpha(mask)
+    return Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
+
+
+# --------------------------------------------------------------------------
+# Open Graph / hero card — 1200 x 630
+# --------------------------------------------------------------------------
+def render_og(src: Image.Image, *, label: str, eyebrow: str, headline: str, subline: str, footer: str) -> Image.Image:
+    W, H = 1200, 630
+    img = cover_crop(src, W, H, focus_x=0.5, focus_y=0.45)
+
+    # paper wash on the left so the type sits on calm, bright wall, and a thin
+    # one along the foot so the footer clears the stone edge
+    mask = h_gradient_mask(W, H, [(0.0, 0.92), (0.34, 0.88), (0.52, 0.55), (0.64, 0.0), (1.0, 0.0)])
+    img = wash(img, mask, CREAM)
+    foot_mask = v_gradient_mask(W, H, [(0.0, 0.0), (0.84, 0.0), (0.93, 0.62), (1.0, 0.80)])
+    img = wash(img, foot_mask, CREAM)
+    d = ImageDraw.Draw(img)
+
+    m = 68
+    # masthead
+    draw_tracked(d, m, 72, "SEOULFINDS", inter(20, 700, 32), INK + (255,), tracking=4.0)
+    draw_tracked(d, W - m, 72, label, inter(18, 650, 32), ACCENT + (255,), tracking=3.6, align="right")
+    d.line((m, 92, W - m, 92), fill=INK + (70,), width=1)
+
+    # eyebrow
+    draw_tracked(d, m, 152, eyebrow, inter(16, 650, 32), ACCENT + (255,), tracking=3.4)
+
+    # headline (kept left of the still life; 2 lines: 'Korean cleansing' / 'oil, ranked')
+    font, lines, size = fit_headline(
+        headline, max_width=600, max_lines=2,
+        sizes=[92, 88, 84, 80, 76, 72, 68, 62, 56], wght=540, opsz=144, soft=20
+    )
+    line_h = int(size * 1.02)
+    y = 180
+    for line in lines:
+        d.text((m, y), line, font=font, fill=INK + (255,), anchor="la")
+        y += line_h
+
+    # subline (the five products)
+    sub_font = inter(17, 550, 32)
+    sub_lines = wrap_text(subline, sub_font, 500)
+    sy = min(H - 190, y + 14)
+    for sl in sub_lines:
+        d.text((m, sy), sl, font=sub_font, fill=(INK[0], INK[1], INK[2], 205))
+        sy += 25
+
+    # footer
+    d.rectangle((m, H - 92, m + 46, H - 88), fill=ACCENT + (255,))
+    d.line((m, H - 74, W - m, H - 74), fill=INK + (50,), width=1)
+    foot = inter(15, 600, 32)
+    draw_tracked(d, m, H - 48, footer, foot, INK + (165,), tracking=2.6)
+    draw_tracked(d, W - m, H - 48, "DECEMBER 2026", foot, INK + (165,), tracking=2.6, align="right")
+
+    return grain(img, 8)
+
+
+# --------------------------------------------------------------------------
+# Pinterest pin — 1000 x 1500
+# --------------------------------------------------------------------------
+def render_pin(src: Image.Image, *, label: str, eyebrow: str, headline: str, subline: str,
+               footer: str, number: str) -> Image.Image:
+    W, H = 1000, 1500
+    img = cover_crop(src, W, H, focus_x=0.5, focus_y=0.5)
+
+    # cream wash across the top for the title block, and a thin one at the foot
+    top_mask = v_gradient_mask(W, H, [(0.0, 0.95), (0.32, 0.92), (0.48, 0.45), (0.58, 0.0), (1.0, 0.0)])
+    img = wash(img, top_mask, CREAM)
+    foot_mask = v_gradient_mask(W, H, [(0.0, 0.0), (0.86, 0.0), (0.93, 0.72), (1.0, 0.86)])
+    img = wash(img, foot_mask, CREAM)
+    d = ImageDraw.Draw(img)
+
+    m = 70
+    draw_tracked(d, m, 96, "SEOULFINDS", inter(25, 700, 32), INK + (255,), tracking=5.0)
+    draw_tracked(d, W - m, 96, label, inter(21, 650, 32), ACCENT + (255,), tracking=4.0, align="right")
+    d.line((m, 122, W - m, 122), fill=INK + (70,), width=2)
+
+    draw_tracked(d, m, 186, eyebrow, inter(19, 650, 32), ACCENT + (255,), tracking=3.8)
+
+    font, lines, size = fit_headline(
+        headline, max_width=W - 2 * m, max_lines=3,
+        sizes=[126, 118, 110, 102, 96, 90, 84, 78], wght=540, opsz=144, soft=20
+    )
+    line_h = int(size * 1.02)
+    y = 216
+    for line in lines:
+        d.text((m, y), line, font=font, fill=INK + (255,), anchor="la")
+        y += line_h
+
+    sub_font = inter(25, 550, 32)
+    sub_lines = wrap_text(subline, sub_font, W - 2 * m)
+    sy = y + 12
+    for sl in sub_lines:
+        d.text((m, sy), sl, font=sub_font, fill=(INK[0], INK[1], INK[2], 215))
+        sy += 36
+
+    # round "issue" seal on the right of the footer band
+    cx, cy, r = W - m - 74, H - 116, 62
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=ACCENT + (255,), width=3)
+    d.ellipse((cx - r + 7, cy - r + 7, cx + r - 7, cy + r - 7), outline=ACCENT + (110,), width=1)
+    d.text((cx, cy - 2), number, font=fraunces(64, wght=560, opsz=144), fill=ACCENT + (255,), anchor="mm")
+    draw_tracked(d, cx, cy + 34, "ISSUE", inter(12, 650, 32), ACCENT + (230,), tracking=2.2, align="center")
+
+    # footer text (left of the seal)
+    d.rectangle((m, H - 140, m + 46, H - 136), fill=ACCENT + (255,))
+    d.text((m, H - 112), footer, font=inter(24, 600, 32), fill=INK + (235,))
+    d.text((m, H - 76), "Five Korean oil cleansers, compared", font=inter(20, 500, 32), fill=INK + (175,))
+
+    return grain(img, 8)
+
+
+def main() -> None:
+    if len(sys.argv) != 4:
+        raise SystemExit("usage: photo_covers.py <slug> <og_source> <pin_source>")
+    slug, og_src, pin_src = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
+
+    og = Image.open(og_src).convert("RGB")
+    pin = Image.open(pin_src).convert("RGB")
+
+    og_out = render_og(
+        og,
+        label="K-BEAUTY · ISSUE 17",
+        eyebrow="THE OIL CLEANSER EDIT",
+        headline="Korean cleansing\noil, ranked",
+        subline="Anua · ma:nyo · SKIN1004 · Round Lab · Beauty of Joseon",
+        footer="SEOULFINDS.GITHUB.IO",
+    )
+    pin_out = render_pin(
+        pin,
+        label="K-BEAUTY · ISSUE 17",
+        eyebrow="THE OIL CLEANSER EDIT",
+        headline="Korean cleansing oil, ranked",
+        subline="Anua · ma:nyo · SKIN1004 · Round Lab · Beauty of Joseon",
+        footer="Full guide at seoulfinds.github.io",
+        number="17",
+    )
+
+    og_dir = SITE / "assets" / "img" / "og"
+    pin_dir = SITE / "assets" / "img" / "pins"
+    og_dir.mkdir(parents=True, exist_ok=True)
+    pin_dir.mkdir(parents=True, exist_ok=True)
+    og_out.save(og_dir / f"{slug}.jpg", quality=90, optimize=True, progressive=True)
+    pin_out.save(pin_dir / f"{slug}.jpg", quality=90, optimize=True, progressive=True)
+    print("wrote", og_dir / f"{slug}.jpg", og_out.size)
+    print("wrote", pin_dir / f"{slug}.jpg", pin_out.size)
+
+
+if __name__ == "__main__":
+    main()

@@ -298,6 +298,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five 75% boards, from $57 to $160",
         "number": "18",
     },
+    # Guide 19 — electric toothbrushes, ranked
+    "oral-b-pro-1000-vs-sonicare-4100-vs-oral-b-io-series-9-vs-sonicare-9900-prestige-vs-suri-pro": {
+        "label": "TECH & EVERYDAY · ISSUE 19",
+        "eyebrow": "THE ELECTRIC TOOTHBRUSH EDIT",
+        "og_headline": "The electric toothbrush,\nranked",
+        "pin_headline": "The electric toothbrush, ranked",
+        "subline": "Oral-B Pro 1000 · Sonicare 4100 · iO Series 9 · 9900 Prestige · SURI Pro",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five brushes, from $40 to $300",
+        "number": "19",
+    },
 }
 
 

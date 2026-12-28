@@ -1,5 +1,37 @@
 [
   {
+    "slug": "aula-f75-vs-keychron-v1-max-vs-keychron-k2-vs-rk84-vs-wobkey-rainy75",
+    "order": 18,
+    "category": "tech-everyday",
+    "categoryLabel": "Tech & Everyday",
+    "title": "AULA F75 vs. Keychron V1 Max vs. Keychron K2 vs. RK Royal Kludge RK84 vs. WOBKEY Rainy75: Which 75% Mechanical Keyboard Is Worth Buying in 2026?",
+    "dek": "Five 75% mechanical keyboards from $60 to $140: the AULA F75 is Reddit's sound-per-dollar budget king (RedDB 67/100 from 317 opinions, RTINGS' Best Budget Office Keyboard), the Keychron V1 Max is the QMK/VIA all-rounder under $100, the Keychron K2 V2 is Reddit's most-recommended keyboard overall (RedDB No. 1, 67.3/100 from 460 opinions) for Mac desks, the RK Royal Kludge RK84 is the cheapest tri-mode hot-swap starter, and the WOBKEY Rainy75 is the CNC aluminum splurge. We compared December 28, 2026 Amazon prices, switch and firmware specs, lab tests and Reddit tallies — and flagged the catch on each; we did not test them ourselves.",
+    "excerpt": "AULA F75, Keychron V1 Max, Keychron K2, RK Royal Kludge RK84 and WOBKEY Rainy75 compared: switches, firmware, connectivity, battery, Reddit scores, December 2026 Amazon prices and who should skip each.",
+    "description": "AULA F75 vs Keychron V1 Max vs Keychron K2 vs RK Royal Kludge RK84 vs WOBKEY Rainy75: 75% mechanical keyboards compared on switches, QMK/VIA, 2.4GHz, battery, Reddit scores, December 2026 Amazon prices and who should skip each.",
+    "published": "2026-12-28",
+    "updated": "2026-12-28",
+    "read": 77,
+    "lead": false,
+    "tags": [
+      "75% mechanical keyboard",
+      "AULA F75",
+      "Keychron V1 Max",
+      "Keychron K2",
+      "Royal Kludge RK84",
+      "WOBKEY Rainy75",
+      "Tech & Everyday"
+    ],
+    "cover": {
+      "bg": "#D8CDBC",
+      "fg": "#261F1A",
+      "accent": "#96482C",
+      "number": "18",
+      "label": "TECH & EVERYDAY",
+      "headline": "The 75% keyboard, ranked",
+      "kicker": "Tech & Everyday · 75% keyboard edit"
+    }
+  },
+  {
     "slug": "anua-heartleaf-vs-manyo-pure-vs-skin1004-centella-vs-round-lab-1025-dokdo-vs-beauty-of-joseon-radiance",
     "order": 17,
     "category": "k-beauty",

@@ -223,7 +223,7 @@ def render_og(src: Image.Image, *, label: str, eyebrow: str, headline: str, subl
 # Pinterest pin — 1000 x 1500
 # --------------------------------------------------------------------------
 def render_pin(src: Image.Image, *, label: str, eyebrow: str, headline: str, subline: str,
-               footer: str, number: str) -> Image.Image:
+               footer: str, number: str, note: str = "Five Korean oil cleansers, compared") -> Image.Image:
     W, H = 1000, 1500
     img = cover_crop(src, W, H, focus_x=0.5, focus_y=0.5)
 
@@ -268,35 +268,67 @@ def render_pin(src: Image.Image, *, label: str, eyebrow: str, headline: str, sub
     # footer text (left of the seal)
     d.rectangle((m, H - 140, m + 46, H - 136), fill=ACCENT + (255,))
     d.text((m, H - 112), footer, font=inter(24, 600, 32), fill=INK + (235,))
-    d.text((m, H - 76), "Five Korean oil cleansers, compared", font=inter(20, 500, 32), fill=INK + (175,))
+    d.text((m, H - 76), note, font=inter(20, 500, 32), fill=INK + (175,))
 
     return grain(img, 8)
+
+
+CONFIGS: dict[str, dict[str, str]] = {
+    # Guide 17 — Korean cleansing oil, ranked
+    "anua-heartleaf-vs-manyo-pure-vs-skin1004-centella-vs-round-lab-1025-dokdo-vs-beauty-of-joseon-radiance": {
+        "label": "K-BEAUTY · ISSUE 17",
+        "eyebrow": "THE OIL CLEANSER EDIT",
+        "og_headline": "Korean cleansing\noil, ranked",
+        "pin_headline": "Korean cleansing oil, ranked",
+        "subline": "Anua · ma:nyo · SKIN1004 · Round Lab · Beauty of Joseon",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five Korean oil cleansers, compared",
+        "number": "17",
+    },
+    # Guide 18 — 75% mechanical keyboards, ranked
+    "aula-f75-vs-keychron-v1-max-vs-keychron-k2-vs-rk84-vs-wobkey-rainy75": {
+        "label": "TECH & EVERYDAY · ISSUE 18",
+        "eyebrow": "THE 75% KEYBOARD EDIT",
+        "og_headline": "The 75% keyboard,\nranked",
+        "pin_headline": "The 75% keyboard, ranked",
+        "subline": "AULA F75 · Keychron V1 Max · Keychron K2 · RK84 · Rainy75",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five 75% boards, from $57 to $160",
+        "number": "18",
+    },
+}
 
 
 def main() -> None:
     if len(sys.argv) != 4:
         raise SystemExit("usage: photo_covers.py <slug> <og_source> <pin_source>")
     slug, og_src, pin_src = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
+    cfg = CONFIGS.get(slug)
+    if cfg is None:
+        raise SystemExit(f"no cover config for slug: {slug}")
 
     og = Image.open(og_src).convert("RGB")
     pin = Image.open(pin_src).convert("RGB")
 
     og_out = render_og(
         og,
-        label="K-BEAUTY · ISSUE 17",
-        eyebrow="THE OIL CLEANSER EDIT",
-        headline="Korean cleansing\noil, ranked",
-        subline="Anua · ma:nyo · SKIN1004 · Round Lab · Beauty of Joseon",
-        footer="SEOULFINDS.GITHUB.IO",
+        label=cfg["label"],
+        eyebrow=cfg["eyebrow"],
+        headline=cfg["og_headline"],
+        subline=cfg["subline"],
+        footer=cfg["footer"],
     )
     pin_out = render_pin(
         pin,
-        label="K-BEAUTY · ISSUE 17",
-        eyebrow="THE OIL CLEANSER EDIT",
-        headline="Korean cleansing oil, ranked",
-        subline="Anua · ma:nyo · SKIN1004 · Round Lab · Beauty of Joseon",
-        footer="Full guide at seoulfinds.github.io",
-        number="17",
+        label=cfg["label"],
+        eyebrow=cfg["eyebrow"],
+        headline=cfg["pin_headline"],
+        subline=cfg["subline"],
+        footer=cfg["pin_footer"],
+        number=cfg["number"],
+        note=cfg["pin_note"],
     )
 
     og_dir = SITE / "assets" / "img" / "og"

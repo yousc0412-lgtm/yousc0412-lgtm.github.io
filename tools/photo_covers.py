@@ -253,7 +253,7 @@ def render_pin(src: Image.Image, *, label: str, eyebrow: str, headline: str, sub
 
     sub_font = inter(25, 550, 32)
     sub_lines = wrap_text(subline, sub_font, W - 2 * m)
-    sy = y + 12
+    sy = y + 30
     for sl in sub_lines:
         d.text((m, sy), sl, font=sub_font, fill=(INK[0], INK[1], INK[2], 215))
         sy += 36
@@ -321,6 +321,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_footer": "Full guide at seoulfinds.github.io",
         "pin_note": "Five welted boots, from $199 to $470",
         "number": "20",
+    },
+    # Guide 21 — Korean sunscreen, US edition, ranked
+    "skin1004-hyalu-cica-vs-anua-zero-cast-vs-beauty-of-joseon-dayscreen-vs-round-lab-birch-juice-vs-isntree": {
+        "label": "K-BEAUTY · ISSUE 21",
+        "eyebrow": "THE KOREAN SUNSCREEN EDIT",
+        "og_headline": "Korean sunscreen,\nUS edition, ranked",
+        "pin_headline": "Korean sunscreen,\nUS edition, ranked",
+        "subline": "SKIN1004 · Anua Zero-Cast · Beauty of Joseon · Round Lab · Isntree",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five US-version K-sunscreens, from $12.60 to $24.99",
+        "number": "21",
     },
 }
 

@@ -334,6 +334,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five US-version K-sunscreens, from $12.60 to $24.99",
         "number": "21",
     },
+    # Guide 22 — buy-it-for-life coffee grinders, ranked
+    "baratza-encore-vs-encore-esp-vs-fellow-ode-gen-2-vs-kingrinder-k6-vs-1zpresso-j-ultra": {
+        "label": "BUY IT FOR LIFE · ISSUE 22",
+        "eyebrow": "THE BUY-IT-FOR-LIFE GRINDER EDIT",
+        "og_headline": "The coffee grinder,\nbuilt to last",
+        "pin_headline": "The coffee grinder,\nbuilt to last",
+        "subline": "Baratza Encore · Encore ESP · Fellow Ode · Kingrinder K6 · 1Zpresso J-Ultra",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five burr grinders, from $109 to $400",
+        "number": "22",
+    },
 }
 
 

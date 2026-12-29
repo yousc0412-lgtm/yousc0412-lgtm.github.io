@@ -310,6 +310,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five brushes, from $40 to $300",
         "number": "19",
     },
+    # Guide 20 — buy-it-for-life boots, ranked
+    "red-wing-iron-ranger-vs-thursday-captain-vs-blundstone-550-vs-thorogood-american-heritage-vs-danner-mountain-light": {
+        "label": "BUY IT FOR LIFE · ISSUE 20",
+        "eyebrow": "THE HERITAGE BOOT EDIT",
+        "og_headline": "The buy-it-for-life\nboot, ranked",
+        "pin_headline": "The buy-it-for-life boot, ranked",
+        "subline": "Red Wing Iron Ranger · Thursday Captain · Blundstone 550 · Thorogood · Danner Mountain Light",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five welted boots, from $199 to $470",
+        "number": "20",
+    },
 }
 
 

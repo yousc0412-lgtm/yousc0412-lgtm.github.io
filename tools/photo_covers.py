@@ -370,6 +370,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five Korean serums, from $15.99 to $22.50",
         "number": "24",
     },
+    # Guide 25 — buy-it-for-life cast iron skillets, ranked
+    "lodge-classic-vs-chef-collection-vs-blacklock-vs-stargazer-vs-field-company-cast-iron-skillet": {
+        "label": "BUY IT FOR LIFE · ISSUE 25",
+        "eyebrow": "THE CAST IRON SKILLET EDIT",
+        "og_headline": "The cast iron skillet,\nbuilt for life",
+        "pin_headline": "The cast iron skillet, built for life",
+        "subline": "Lodge Classic · Chef Collection · Blacklock · Stargazer · Field",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five cast iron skillets, from $30 to $175",
+        "number": "25",
+    },
 }
 
 

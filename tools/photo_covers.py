@@ -358,6 +358,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five ANC headphones, from $219 to $500",
         "number": "23",
     },
+    # Guide 24 — Korean serums, ranked by job
+    "beauty-of-joseon-glow-serum-vs-anua-azelaic-acid-10-vs-skin1004-centella-ampoule-vs-torriden-dive-in-vs-anua-niacinamide-10-txa-4": {
+        "label": "K-BEAUTY · ISSUE 24",
+        "eyebrow": "THE KOREAN SERUM EDIT",
+        "og_headline": "The Korean serum,\nranked by job",
+        "pin_headline": "The Korean serum,\nranked by job",
+        "subline": "Beauty of Joseon · Anua Azelaic · SKIN1004 · Torriden · Anua TXA",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five Korean serums, from $15.99 to $22.50",
+        "number": "24",
+    },
 }
 
 

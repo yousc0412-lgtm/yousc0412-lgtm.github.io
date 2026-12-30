@@ -346,6 +346,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five burr grinders, from $109 to $400",
         "number": "22",
     },
+    # Guide 23 — noise-cancelling headphones, ranked
+    "sony-wh-1000xm6-vs-bose-quietcomfort-ultra-2nd-gen-vs-apple-airpods-max-2-vs-bose-quietcomfort-2nd-gen-vs-sennheiser-hdb-630": {
+        "label": "TECH & EVERYDAY · ISSUE 23",
+        "eyebrow": "THE NOISE-CANCELLING EDIT",
+        "og_headline": "Best noise-cancelling headphones, ranked",
+        "pin_headline": "Best noise-cancelling headphones, ranked",
+        "subline": "Sony WH-1000XM6 · Bose QC Ultra · AirPods Max 2 · Bose QC 2nd Gen · Sennheiser HDB 630",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five ANC headphones, from $219 to $500",
+        "number": "23",
+    },
 }
 
 

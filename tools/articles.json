@@ -1,5 +1,37 @@
 [
   {
+    "slug": "sony-wh-1000xm6-vs-bose-quietcomfort-ultra-2nd-gen-vs-apple-airpods-max-2-vs-bose-quietcomfort-2nd-gen-vs-sennheiser-hdb-630",
+    "order": 23,
+    "category": "tech-everyday",
+    "categoryLabel": "Tech & Everyday",
+    "title": "Sony WH-1000XM6 vs. Bose QuietComfort Ultra (2nd Gen) vs. Apple AirPods Max 2 vs. Bose QuietComfort Headphones (2nd Gen) vs. Sennheiser HDB 630: Which Noise-Cancelling Headphone Is Worth Buying in 2026?",
+    "dek": "Noise-cancelling headphones in 2026 come down to five over-ear pairs. On December 30, 2026 the five the lab tests, the Reddit tallies and the Amazon listings all point to were the Sony WH-1000XM6 ($378.00; 4.2 stars from 4,373 ratings; 9K+ bought in past month), the Bose QuietComfort Ultra (2nd Gen) ($339.00; 4.2 stars from 3,605; 7K+), the Apple AirPods Max 2 ($479.00 in Midnight, $449 in Blue/Purple/Starlight; 4.6 stars from 1,618; 10K+), the Bose QuietComfort Headphones (2nd Gen) ($219.00; 4.6 stars from 1,131; 10K+) and the Sennheiser HDB 630 ($499.95 list, no featured Amazon offer that day; 4.2 stars from 293; 500+). We compared measured noise isolation by frequency (Mike O'Brien's six-way jet and voice test, Rtings, SoundGuys, Wirecutter's simulated ear), battery runtime, weight, warranty, wired options, Amazon review-topic counts, and owner-report tallies covering 21,400 Reddit comments, 8,640 XM6 mentions, 1,813 long-term XM6 owner reports and 815 HDB 630 reports — and we did not test them ourselves.",
+    "excerpt": "Sony WH-1000XM6, Bose QuietComfort Ultra (2nd Gen), Apple AirPods Max 2, Bose QuietComfort (2nd Gen) and Sennheiser HDB 630 compared: measured ANC, battery, weight, warranty, Amazon ratings, long-term owner reports and who should skip each.",
+    "description": "Sony WH-1000XM6 vs Bose QuietComfort Ultra (2nd Gen) vs Apple AirPods Max 2 vs Bose QuietComfort (2nd Gen) vs Sennheiser HDB 630 compared: measured noise cancelling, battery, weight, long-term owner reports and who should skip each.",
+    "published": "2026-12-30",
+    "updated": "2026-12-30",
+    "read": 72,
+    "lead": false,
+    "tags": [
+      "Noise-cancelling headphones",
+      "Sony WH-1000XM6",
+      "Bose QuietComfort Ultra",
+      "Apple AirPods Max 2",
+      "Bose QuietComfort Headphones",
+      "Sennheiser HDB 630",
+      "Tech & Everyday"
+    ],
+    "cover": {
+      "bg": "#D8CDBC",
+      "fg": "#261F1A",
+      "accent": "#96482C",
+      "number": "23",
+      "label": "TECH & EVERYDAY",
+      "headline": "Best noise-cancelling headphones, ranked",
+      "kicker": "Tech & Everyday · Noise-cancelling headphones"
+    }
+  },
+  {
     "slug": "baratza-encore-vs-encore-esp-vs-fellow-ode-gen-2-vs-kingrinder-k6-vs-1zpresso-j-ultra",
     "order": 22,
     "category": "buy-it-for-life",

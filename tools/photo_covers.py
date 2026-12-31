@@ -418,6 +418,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five chef's knives, from $46 to $164",
         "number": "28",
     },
+    # Guide 29 — home air purifiers, ranked by job
+    "levoit-core-300-p-vs-levoit-vital-200s-p-vs-winix-5510-vs-coway-airmega-ap-1512hh-mighty-vs-blueair-blue-pure-311i-max-air-purifier": {
+        "label": "TECH & EVERYDAY · ISSUE 29",
+        "eyebrow": "THE AIR PURIFIER EDIT",
+        "og_headline": "The air purifier,\nranked by job",
+        "pin_headline": "The air purifier,\nranked by job",
+        "subline": "Levoit Core 300-P · Vital 200S-P · Winix 5510 · Coway Mighty · Blueair 311i Max",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five air purifiers, from $85 to $230",
+        "number": "29",
+    },
 }
 
 

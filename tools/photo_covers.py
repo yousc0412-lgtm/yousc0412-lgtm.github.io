@@ -169,7 +169,7 @@ def wash(img: Image.Image, mask: Image.Image, colour: tuple[int, int, int]) -> I
 # --------------------------------------------------------------------------
 # Open Graph / hero card — 1200 x 630
 # --------------------------------------------------------------------------
-def render_og(src: Image.Image, *, label: str, eyebrow: str, headline: str, subline: str, footer: str) -> Image.Image:
+def render_og(src: Image.Image, *, label: str, eyebrow: str, headline: str, subline: str, footer: str, date_label: str = "JANUARY 2027") -> Image.Image:
     W, H = 1200, 630
     img = cover_crop(src, W, H, focus_x=0.5, focus_y=0.45)
 
@@ -214,7 +214,7 @@ def render_og(src: Image.Image, *, label: str, eyebrow: str, headline: str, subl
     d.line((m, H - 74, W - m, H - 74), fill=INK + (50,), width=1)
     foot = inter(15, 600, 32)
     draw_tracked(d, m, H - 48, footer, foot, INK + (165,), tracking=2.6)
-    draw_tracked(d, W - m, H - 48, "DECEMBER 2026", foot, INK + (165,), tracking=2.6, align="right")
+    draw_tracked(d, W - m, H - 48, date_label, foot, INK + (165,), tracking=2.6, align="right")
 
     return grain(img, 8)
 
@@ -406,6 +406,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five low-pH cleansers, from $8.96 to $16.90",
         "number": "27",
     },
+    # Guide 28 — buy-it-for-life chef's knives, ranked by job
+    "victorinox-fibrox-pro-vs-mercer-culinary-renaissance-vs-shun-classic-vs-zwilling-pro-vs-wusthof-classic-chef-knife": {
+        "label": "BUY IT FOR LIFE · ISSUE 28",
+        "eyebrow": "THE CHEF'S KNIFE EDIT",
+        "og_headline": "The chef's knife,\nbuilt for life",
+        "pin_headline": "The chef's knife,\nbuilt for life",
+        "subline": "Victorinox Fibrox · Mercer Renaissance · Shun Classic · Zwilling Pro · Wüsthof Classic",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five chef's knives, from $46 to $164",
+        "number": "28",
+    },
 }
 
 
@@ -427,6 +439,7 @@ def main() -> None:
         headline=cfg["og_headline"],
         subline=cfg["subline"],
         footer=cfg["footer"],
+        date_label=cfg.get("date", "JANUARY 2027"),
     )
     pin_out = render_pin(
         pin,

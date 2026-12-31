@@ -382,6 +382,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five cast iron skillets, from $30 to $175",
         "number": "25",
     },
+    # Guide 26 — portable chargers (power banks), ranked by job
+    "anker-20000mah-87w-vs-iniu-p512-vs-anker-10000mah-30w-vs-ugreen-nexode-130w-vs-anker-laptop-25000mah-165w": {
+        "label": "TECH & EVERYDAY · ISSUE 26",
+        "eyebrow": "THE PORTABLE CHARGER EDIT",
+        "og_headline": "The power bank,\nranked by job",
+        "pin_headline": "The power bank,\nranked by job",
+        "subline": "Anker 87W · INIU P512 · Anker 10K · UGREEN 130W · Anker 25K",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five power banks, from $25.99 to $119.99",
+        "number": "26",
+    },
 }
 
 

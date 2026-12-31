@@ -394,6 +394,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five power banks, from $25.99 to $119.99",
         "number": "26",
     },
+    # Guide 27 — Korean low-pH cleansers, ranked by job
+    "anua-heartleaf-quercetinol-vs-cosrx-low-ph-good-morning-vs-round-lab-1025-dokdo-vs-medicube-pdrn-vs-haruharu-black-rice-cleanser": {
+        "label": "K-BEAUTY · ISSUE 27",
+        "eyebrow": "THE KOREAN CLEANSER EDIT",
+        "og_headline": "The Korean cleanser,\nranked by job",
+        "pin_headline": "The Korean cleanser,\nranked by job",
+        "subline": "Anua Heartleaf · COSRX Good Morning · Round Lab 1025 · medicube PDRN · Haruharu",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five low-pH cleansers, from $8.96 to $16.90",
+        "number": "27",
+    },
 }
 
 

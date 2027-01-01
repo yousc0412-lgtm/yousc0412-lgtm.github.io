@@ -430,6 +430,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five air purifiers, from $85 to $230",
         "number": "29",
     },
+    # Guide 30 — Korean retinoids (retinal & retinol), ranked by step
+    "celimax-vita-a-retinal-shot-vs-meditherapy-retinal-booster-vs-beauty-of-joseon-revive-eye-serum-vs-cosrx-retinol-0-1-cream-vs-retinol-0-5-oil": {
+        "label": "K-BEAUTY · ISSUE 30",
+        "eyebrow": "THE KOREAN RETINOL EDIT",
+        "og_headline": "The Korean retinol,\nranked by step",
+        "pin_headline": "The Korean retinol,\nranked by step",
+        "subline": "celimax Retinal Shot · MEDITHERAPY · Beauty of Joseon · COSRX 0.1 · COSRX 0.5 Oil",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five Korean retinoids, from $15.99 to $22.00",
+        "number": "30",
+    },
 }
 
 

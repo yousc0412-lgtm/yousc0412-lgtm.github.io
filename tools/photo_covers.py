@@ -442,6 +442,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five Korean retinoids, from $15.99 to $22.00",
         "number": "30",
     },
+    # Guide 31 — buy-it-for-life stainless steel skillets, ranked
+    "all-clad-d3-vs-made-in-vs-tramontina-vs-demeyere-industry-5-vs-heritage-steel-stainless-skillet": {
+        "label": "BUY IT FOR LIFE · ISSUE 31",
+        "eyebrow": "THE STAINLESS SKILLET EDIT",
+        "og_headline": "The stainless skillet,\nbuilt for life",
+        "pin_headline": "The stainless skillet,\nbuilt for life",
+        "subline": "All-Clad D3 · Made In · Tramontina · Demeyere Industry 5 · Heritage Steel",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five clad skillets, from $34 to $250",
+        "number": "31",
+    },
 }
 
 

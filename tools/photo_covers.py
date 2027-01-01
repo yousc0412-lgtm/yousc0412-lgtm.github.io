@@ -454,6 +454,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five clad skillets, from $34 to $250",
         "number": "31",
     },
+    # Guide 32 — 2026 e-readers (Kindle vs Paperwhite vs Signature vs Colorsoft vs Kobo Libra Colour)
+    "kindle-2026-vs-kindle-paperwhite-2026-vs-paperwhite-signature-edition-vs-kindle-colorsoft-vs-kobo-libra-colour": {
+        "label": "TECH & EVERYDAY · ISSUE 32",
+        "eyebrow": "THE E-READER EDIT",
+        "og_headline": "The e-reader,\nranked by reader",
+        "pin_headline": "The e-reader,\nranked by reader",
+        "subline": "Kindle · Kindle Paperwhite · Paperwhite Signature · Kindle Colorsoft · Kobo Libra Colour",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five e-readers, from $150 to $290",
+        "number": "32",
+    },
 }
 
 

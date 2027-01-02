@@ -466,6 +466,18 @@ CONFIGS: dict[str, dict[str, str]] = {
         "pin_note": "Five e-readers, from $150 to $290",
         "number": "32",
     },
+    # Guide 33 — Korean lip masks & lip serums, ranked by job
+    "laneige-lip-sleeping-mask-vs-medicube-pdrn-lip-sleeping-mask-vs-dr-reju-all-pdrn-lip-serum-vs-abib-pdrn-collagen-lip-mask-vs-torriden-ceramide-lip-essence": {
+        "label": "K-BEAUTY · ISSUE 33",
+        "eyebrow": "THE KOREAN LIP MASK EDIT",
+        "og_headline": "The Korean lip mask,\nranked by job",
+        "pin_headline": "The Korean lip mask,\nranked by job",
+        "subline": "LANEIGE · medicube PDRN · Dr.Reju-All · Abib Glazed Jelly · Torriden",
+        "footer": "SEOULFINDS.GITHUB.IO",
+        "pin_footer": "Full guide at seoulfinds.github.io",
+        "pin_note": "Five Korean lip masks, from $12.81 to $24.00",
+        "number": "33",
+    },
 }
 
 
